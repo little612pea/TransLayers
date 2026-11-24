@@ -1,0 +1,97 @@
+[
+  {
+    "id": "P9431238",
+    "title": "Test tubes",
+    "type": "Real video \u00b7 45 frames",
+    "frames": 45,
+    "fps": 16,
+    "base": "assets/comparisons/P9431238_r2/",
+    "normalization": "all-layer-full-clip",
+    "source_page": "https://www.pexels.com/video/close-up-video-of-a-person-holding-test-tube-9431238/",
+    "display_aspect": 1.7777777777777777
+  },
+  {
+    "id": "P6143899",
+    "title": "Flower vase",
+    "type": "Real video \u00b7 45 frames",
+    "frames": 45,
+    "fps": 16,
+    "base": "assets/comparisons/P6143899_r2/",
+    "normalization": "all-layer-full-clip",
+    "source_page": "https://www.pexels.com/video/placing-flowers-on-a-vase-6143899/",
+    "display_aspect": 0.65
+  },
+  {
+    "id": "P5281445",
+    "title": "Power window",
+    "type": "Real video \u00b7 45 frames",
+    "frames": 45,
+    "fps": 16,
+    "base": "assets/comparisons/P5281445_r2/",
+    "normalization": "all-layer-full-clip",
+    "source_page": "https://www.pexels.com/video/a-man-sitting-inside-the-car-opening-and-closing-his-window-5281445/",
+    "display_aspect": 1.7777777777777777
+  },
+  {
+    "id": "P8514832",
+    "title": "Moving flask",
+    "type": "Real video \u00b7 45 frames",
+    "frames": 45,
+    "fps": 16,
+    "base": "assets/comparisons/P8514832_r2/",
+    "normalization": "all-layer-full-clip",
+    "source_page": "https://www.pexels.com/video/a-female-scientist-shaking-a-volumetric-flask-8514832/",
+    "display_aspect": 0.8708333333333333
+  },
+  {
+    "id": "P4507754",
+    "title": "Glass terrarium",
+    "type": "Real video \u00b7 45 frames",
+    "frames": 45,
+    "fps": 16,
+    "base": "assets/comparisons/P4507754_r2/",
+    "normalization": "all-layer-full-clip",
+    "source_page": "https://www.pexels.com/video/a-person-is-holding-a-small-succulent-plant-in-a-glass-pyramid-4507754/",
+    "display_aspect": 0.8125
+  },
+  {
+    "id": "b0151_water_tumbler",
+    "title": "Transparent drinking vessel",
+    "type": "TransLayers-Vid",
+    "frames": 45,
+    "fps": 16,
+    "base": "assets/comparisons/b0151_water_tumbler/"
+  },
+  {
+    "id": "b0487_handled_storage",
+    "title": "Transparent storage container",
+    "type": "TransLayers-Vid",
+    "frames": 45,
+    "fps": 16,
+    "base": "assets/comparisons/b0487_handled_storage/"
+  },
+  {
+    "id": "v01",
+    "title": "Revolving doors",
+    "type": "Real video",
+    "frames": 90,
+    "fps": 16,
+    "base": "assets/comparisons/v01/"
+  },
+  {
+    "id": "m07",
+    "title": "Glass entrance",
+    "type": "Real video",
+    "frames": 45,
+    "fps": 16,
+    "base": "assets/comparisons/m07/"
+  },
+  {
+    "id": "n43893",
+    "title": "Transparent vessel and poured liquid",
+    "type": "Real video",
+    "frames": 45,
+    "fps": 16,
+    "base": "assets/comparisons/n43893/"
+  }
+]
