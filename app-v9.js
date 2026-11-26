@@ -113,7 +113,7 @@ const descriptions = {
   everyday: 'Look through two glass cases to find the model car, or across the curved walls of a pitcher.',
   labs: 'A glovebox and a fume hood both place transparent barriers between the camera and the workbench.',
   retail: 'Goblets and jewelry sit behind glass in two different display cases.',
-  architecture: 'Moving door panels change which surfaces lie between the camera and the entrance.',
+  architecture: 'Approach a revolving hotel door, then view a hinged glass partition from across a classroom.',
   transport: 'View the glass from inside one vehicle and outside another.'
 };
 let datasetLoaded=false;
@@ -132,14 +132,37 @@ const sceneTitles = {
   ],
   "architecture": [
     "Revolving hotel entrance",
-    "Automatic storefront doors"
+    "Hinged classroom glass partition"
   ],
   "transport": [
     "Through a car windshield",
     "Vehicle glazing from the street"
   ]
 };
-function datasetCategory(category,autoplay=false){$('#category-description').textContent=descriptions[category];$$('[data-category]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.category===category)));for(let j=1;j<=2;j++){const video=$('#dataset-video-'+j);video.pause();$('#scene-title-'+j).textContent=sceneTitles[category][j-1];video.poster=`assets/scene-films/${category}-${j}.jpg`;video.src=`assets/scene-films/${category}-${j}.mp4`;video.preload='metadata';video.load();if(autoplay&&!matchMedia('(prefers-reduced-motion: reduce)').matches)video.play().catch(()=>{});}datasetLoaded=true;}
+function datasetCategory(category, autoplay = false) {
+  const architecture = category === 'architecture';
+  $('#category-description').textContent = descriptions[category];
+  $('#trajectory-note').textContent = architecture
+    ? 'Hotel entrance: the 12-second camera path from the project film. Classroom: the full 385-frame dataset trajectory.'
+    : 'Each video shows a complete 385-frame camera trajectory at 16 fps.';
+  $$('[data-category]').forEach(button => {
+    button.setAttribute('aria-selected', String(button.dataset.category === category));
+  });
+  for (let j = 1; j <= 2; j++) {
+    const video = $('#dataset-video-' + j);
+    const path = `assets/scene-films/${category}-${j}`;
+    const revision = architecture ? '?v=entrances2' : '';
+    const posterType = architecture && j === 1 ? '.png' : '.jpg';
+    video.pause();
+    $('#scene-title-' + j).textContent = sceneTitles[category][j - 1];
+    video.poster = path + posterType + revision;
+    video.src = path + '.mp4' + revision;
+    video.preload = 'metadata';
+    video.load();
+    if (autoplay && !matchMedia('(prefers-reduced-motion: reduce)').matches) video.play().catch(() => {});
+  }
+  datasetLoaded = true;
+}
 $$('[data-category]').forEach(b=>b.addEventListener('click',()=>datasetCategory(b.dataset.category,true)));
 new IntersectionObserver((entries,observer)=>{if(entries.some(x=>x.isIntersecting)){if(!datasetLoaded)datasetCategory('everyday');observer.disconnect();}},{rootMargin:'200px'}).observe($('#dataset'));
 // Complete-video transparent-scene improvements from the fixed paper results.
