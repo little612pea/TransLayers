@@ -58,10 +58,12 @@ function layerComparison(base, rank) {
 }
 
 function switchCase(id) {
+  const next = cases.find(item => item.id === id) || fallbackCases.find(item => item.id === id);
+  if (!next) return;
   pauseOnly();
   generation++;
   videos().forEach(video => { video.removeAttribute('src'); video.load(); });
-  selectedCase = cases.find(item => item.id === id) || fallbackCases.find(item => item.id === id);
+  selectedCase = next;
   mediaLoaded = false;
   mediaPromise = null;
   const base = selectedCase.base || `assets/comparisons/${id}/`;
@@ -94,8 +96,18 @@ function switchCase(id) {
 function applyLayer(value){$$('[data-layer]').forEach(b=>{b.classList.toggle('active',b.dataset.layer===value);b.setAttribute('aria-pressed',String(b.dataset.layer===value));});$$('.layer-card').forEach(f=>f.hidden=value!=='all'&&f.dataset.rank!==value);$$('.layer-grid').forEach(g=>g.classList.toggle('single',value!=='all'));}
 $$('[data-case]').forEach(b=>b.addEventListener('click',()=>switchCase(b.dataset.case)));$$('[data-layer]').forEach(b=>b.addEventListener('click',()=>applyLayer(b.dataset.layer)));
 playButton.addEventListener('click',play);$('#previous').addEventListener('click',()=>seekFrame(Number(slider.value)-1).catch(showError));$('#next').addEventListener('click',()=>seekFrame(Number(slider.value)+1).catch(showError));slider.addEventListener('input',()=>seekFrame(Number(slider.value)).catch(showError));$('#reset').addEventListener('click',()=>seekFrame(0).catch(showError));$('#speed').addEventListener('change',()=>videos().forEach(v=>v.playbackRate=Number($('#speed').value)));master.addEventListener('ended',()=>seekFrame(0).catch(showError));
-fetch('cases-v3.json').then(r=>{if(!r.ok)throw new Error('Comparison index unavailable');return r.json();}).then(rows=>{cases=rows;switchCase('P9431238');}).catch(()=>switchCase('v01'));
-switchCase('v01');
+switchCase('m07');
+fetch('cases-v3.json')
+  .then(response => {
+    if (!response.ok) throw new Error('Comparison index unavailable');
+    return response.json();
+  })
+  .then(rows => { cases = rows; })
+  .catch(() => {
+    $$('[data-case]').forEach(tab => {
+      tab.disabled = !fallbackCases.some(scene => scene.id === tab.dataset.case);
+    });
+  });
 // Original dataset views, grouped by the scene categories in the paper.
 const descriptions = {
   everyday: 'Look through two glass cases to find the model car, or across the curved walls of a pitcher.',
