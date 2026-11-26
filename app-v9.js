@@ -110,8 +110,8 @@ fetch('cases-v3.json')
   });
 // Original dataset views, grouped by the scene categories in the paper.
 const descriptions = {
-  everyday: 'Look through two glass cases to find the model car, or across the curved walls of a pitcher.',
-  labs: 'A glovebox and a fume hood both place transparent barriers between the camera and the workbench.',
+  everyday: 'Glass dispensers stand in front of a bathroom mirror. In the cooler, glass doors reveal bottles on the shelves behind them.',
+  labs: 'Compare the glass front of a glovebox with flasks and reagent bottles on a sunlit laboratory bench.',
   retail: 'Goblets and jewelry sit behind glass in two different display cases.',
   architecture: 'Approach a revolving hotel door, then view a hinged glass partition from across a classroom.',
   transport: 'View the glass from inside one vehicle and outside another.'
@@ -119,12 +119,12 @@ const descriptions = {
 let datasetLoaded=false;
 const sceneTitles = {
   "everyday": [
-    "Nested cases around a model car",
-    "Glass pitcher and tumbler"
+    "Glass dispensers on a bathroom vanity",
+    "Bottles behind glass cooler doors"
   ],
   "labs": [
     "Glovebox on a laboratory bench",
-    "Sliding glass sash of a fume hood"
+    "Glassware on a sunlit lab bench"
   ],
   "retail": [
     "Glassware in a museum case",
@@ -151,7 +151,7 @@ function datasetCategory(category, autoplay = false) {
   for (let j = 1; j <= 2; j++) {
     const video = $('#dataset-video-' + j);
     const path = `assets/scene-films/${category}-${j}`;
-    const revision = architecture ? '?v=entrances2' : '';
+    const revision = '?v=scenes3';
     const posterType = architecture && j === 1 ? '.png' : '.jpg';
     video.pause();
     $('#scene-title-' + j).textContent = sceneTitles[category][j - 1];
