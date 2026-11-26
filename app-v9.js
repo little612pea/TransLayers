@@ -21,11 +21,39 @@ playButton.addEventListener('click',play);$('#previous').addEventListener('click
 fetch('cases-v3.json').then(r=>{if(!r.ok)throw new Error('Comparison index unavailable');return r.json();}).then(rows=>{cases=rows;switchCase('P9431238');}).catch(()=>switchCase('v01'));
 switchCase('v01');
 // Original dataset views, grouped by the scene categories in the paper.
-const descriptions={labs:'Laboratory glassware, sample vessels, glass covers, clear bins, and robotic handling.',retail:'Museum displays, jewelry and bakery counters, perfume bottles, and glass cabinets.',everyday:'Drinking vessels, pitchers, carafes, kitchen storage, food preparation, and glass tabletops.',architecture:'Hinged glass doors, glazed partitions, balconies, shower enclosures, and greenhouses.',transport:'Windshields, side windows, bus glazing, metro windows, and operable vehicle windows.'};
+const descriptions = {
+  everyday: 'Look through two glass cases to find the model car, or across the curved walls of a pitcher.',
+  labs: 'A glovebox and a fume hood both place transparent barriers between the camera and the workbench.',
+  retail: 'Goblets and jewelry sit behind glass in two different display cases.',
+  architecture: 'Moving door panels change which surfaces lie between the camera and the entrance.',
+  transport: 'View the glass from inside one vehicle and outside another.'
+};
 let datasetLoaded=false;
-function datasetCategory(category,autoplay=false){$('#category-description').textContent=descriptions[category];$$('[data-category]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.category===category)));for(let j=1;j<=2;j++){const video=$('#dataset-video-'+j);video.pause();video.poster=`assets/dataset_${category}_${j}.jpg`;video.src=`assets/dataset_${category}_${j}.mp4`;video.preload='metadata';video.load();if(autoplay&&!matchMedia('(prefers-reduced-motion: reduce)').matches)video.play().catch(()=>{});}datasetLoaded=true;}
+const sceneTitles = {
+  "everyday": [
+    "Nested cases around a model car",
+    "Glass pitcher and tumbler"
+  ],
+  "labs": [
+    "Glovebox on a laboratory bench",
+    "Sliding glass sash of a fume hood"
+  ],
+  "retail": [
+    "Glassware in a museum case",
+    "Jewelry beneath a glass counter"
+  ],
+  "architecture": [
+    "Revolving hotel entrance",
+    "Automatic storefront doors"
+  ],
+  "transport": [
+    "Through a car windshield",
+    "Vehicle glazing from the street"
+  ]
+};
+function datasetCategory(category,autoplay=false){$('#category-description').textContent=descriptions[category];$$('[data-category]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.category===category)));for(let j=1;j<=2;j++){const video=$('#dataset-video-'+j);video.pause();$('#scene-title-'+j).textContent=sceneTitles[category][j-1];video.poster=`assets/scene-films/${category}-${j}.jpg`;video.src=`assets/scene-films/${category}-${j}.mp4`;video.preload='metadata';video.load();if(autoplay&&!matchMedia('(prefers-reduced-motion: reduce)').matches)video.play().catch(()=>{});}datasetLoaded=true;}
 $$('[data-category]').forEach(b=>b.addEventListener('click',()=>datasetCategory(b.dataset.category,true)));
-new IntersectionObserver((entries,observer)=>{if(entries.some(x=>x.isIntersecting)){if(!datasetLoaded)datasetCategory('labs');observer.disconnect();}},{rootMargin:'200px'}).observe($('#dataset'));
+new IntersectionObserver((entries,observer)=>{if(entries.some(x=>x.isIntersecting)){if(!datasetLoaded)datasetCategory('everyday');observer.disconnect();}},{rootMargin:'200px'}).observe($('#dataset'));
 // Complete-video transparent-scene improvements from the fixed paper results.
 const headlineMetrics=[{"value": 48.7, "label": "Reduction in relative depth error", "metric": "REL"}, {"value": 36.7, "label": "Reduction in root mean squared depth error", "metric": "RMSE"}, {"value": 35.0, "label": "Reduction in temporal depth-change error", "metric": "DTCE"}];
 for(const metric of headlineMetrics){const card=document.createElement('article');card.className='summary-card';const value=document.createElement('strong');value.className='summary-value';value.textContent=metric.value.toFixed(1)+'%';const label=document.createElement('span');label.className='summary-label';label.textContent=metric.label;const name=document.createElement('span');name.className='summary-scope';name.textContent=metric.metric;card.append(value,label,name);document.querySelector('#result-summary').append(card);}

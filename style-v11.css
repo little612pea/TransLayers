@@ -117,3 +117,20 @@
 
 
 #project-film{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#faf7f0;border-radius:10px}
+
+.hero-resources a { text-decoration: none; }
+.hero-resources a:hover, .hero-resources a:focus-visible { background: #edf6ff; color: #123a55; }
+.task-predictions { margin-top: 2rem; }
+.task-predictions .strip-label { text-align: center; font-weight: 600; }
+.task-predictions .hero-strip img { aspect-ratio: 4/3; }
+.dataset-videos figure { margin: 0; min-width: 0; }
+.dataset-videos video { aspect-ratio: 832/480; background: #192530; }
+.dataset-videos figcaption, .trajectory-frames span { display: block; padding-top: .45rem; }
+.trajectory-frames { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: .75rem; }
+.trajectory-frames button { min-width: 0; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; font: inherit; cursor: zoom-in; }
+.trajectory-frames img { width: 100%; height: auto; display: block; }
+@media (max-width: 640px) {
+  .dataset-videos { grid-template-columns: 1fr; }
+  .trajectory-frames { display: flex; overflow-x: auto; }
+  .trajectory-frames button { flex: 0 0 44%; }
+}
