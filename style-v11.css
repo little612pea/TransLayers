@@ -120,9 +120,6 @@
 
 .hero-resources a { text-decoration: none; }
 .hero-resources a:hover, .hero-resources a:focus-visible { background: #edf6ff; color: #123a55; }
-.task-predictions { margin-top: 2rem; }
-.task-predictions .strip-label { text-align: center; font-weight: 600; }
-.task-predictions .hero-strip img { aspect-ratio: 4/3; }
 .dataset-videos figure { margin: 0; min-width: 0; }
 .dataset-videos video { aspect-ratio: 832/480; background: #192530; }
 .dataset-videos figcaption, .trajectory-frames span { display: block; padding-top: .45rem; }
@@ -133,4 +130,13 @@
   .dataset-videos { grid-template-columns: 1fr; }
   .trajectory-frames { display: flex; overflow-x: auto; }
   .trajectory-frames button { flex: 0 0 44%; }
+}
+
+.hero.hero-glass {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  padding-block: clamp(40px, 8vh, 96px);
 }
