@@ -391,6 +391,7 @@ figure > figcaption.paper-caption {
 .project-badge img { width: 17px; height: 17px; }
 .project-badge strong { background: var(--badge-color); font-weight: inherit; }
 .badge-code { --badge-color: #418414; }
+.badge-demo { --badge-color: #266c79; }
 .badge-data { --badge-color: #956900; }
 .badge-cite { --badge-color: #2177a6; }
 .hero-resources .project-badge:hover { color: white; filter: brightness(1.12); }
