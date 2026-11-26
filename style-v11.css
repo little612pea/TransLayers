@@ -236,7 +236,8 @@
 .bench-length { height: 8px; flex: none; border-radius: 0 4px 4px 0; }
 .bench-multiples { display: grid; gap: 13px; margin-top: 22px; }
 .three-metrics { grid-template-columns: repeat(3,minmax(0,1fr)); }
-.two-metrics,.bias-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.two-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.bias-metrics { grid-template-columns: repeat(4,minmax(0,1fr)); }
 .bench-metric { margin: 0; position: relative; min-width: 0; }
 .bench-metric figcaption { font-size: 14px; font-weight: 650; color: #172e40; }
 .bench-zoom { position: absolute; top: 21px; font-size: 10px; color: #516173; }
@@ -248,6 +249,7 @@
 .bench-sr { position: absolute; width: 1px; height: 1px; padding: 0; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
 @media (max-width: 1090px) { .bench-panels { grid-template-columns: 1fr; } }
 @media (max-width: 540px) {
+  .bias-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .three-metrics { grid-template-columns: 1fr; gap: 14px; }
   .three-metrics .bench-plot { height: 76px; margin-top: 16px; }
   .three-metrics .bench-zoom { top: 2px; right: 0; }
