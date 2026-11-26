@@ -140,3 +140,54 @@
   align-content: center;
   padding-block: clamp(40px, 8vh, 96px);
 }
+
+/* The two recordings share one image rectangle and one linked divider. */
+#comparison-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (min-width: 900px) {
+  .viewer[data-portrait] #comparison-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.viewer #comparison-grid.single { grid-template-columns: 1fr; max-width: none; }
+.split-legend {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 10px; color: var(--ink); font-size: 14px; font-weight: 650;
+}
+.split-legend span:last-child { color: #166c68; }
+.split-view {
+  position: relative; isolation: isolate; overflow: hidden;
+  border-radius: 6px; background: #eef1ef;
+  width: 100%; aspect-ratio: var(--frame-aspect);
+}
+.single .split-view { max-width: min(100%, calc(62vh * var(--frame-aspect))); }
+#comparison-grid .split-view video {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+}
+.split-left { clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0); }
+.split-line {
+  position: absolute; inset-block: 0; left: var(--split, 50%);
+  width: 2px; transform: translateX(-50%); background: white;
+  box-shadow: 0 0 2px #132434; pointer-events: none;
+}
+.split-grip {
+  position: absolute; top: 50%; left: clamp(15px, var(--split, 50%), calc(100% - 15px));
+  transform: translate(-50%, -50%); border: 1px solid #ffffffdc; border-radius: 50%;
+  background: #11273be0; color: white; width: 28px; height: 28px; display: grid;
+  place-items: center; font: 600 17px/1 system-ui; pointer-events: none;
+}
+.split-input {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+  opacity: 0; cursor: ew-resize; touch-action: pan-y;
+  appearance: none; -webkit-appearance: none;
+}
+.split-input::-webkit-slider-thumb { appearance: none; width: 1px; height: 100%; }
+.split-input::-moz-range-thumb { width: 1px; border: 0; }
+.split-view:focus-within { outline: 3px solid #246e95; outline-offset: 2px; }
+.frame-control-label { font-size: 12px; }
+.viewer-status:empty { display: none; }
+@media (max-width: 600px) {
+  #comparison-grid { gap: 10px; }
+  .frame-control-label { display: none; }
+}
+#project-film:not(:fullscreen) { max-width: var(--native-width, 1920px); margin-inline: auto; }

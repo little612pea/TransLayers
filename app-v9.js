@@ -10,11 +10,87 @@ function frameLabel(frame){$('#frame-label').textContent=`F${frame+1} / ${select
 function pauseOnly(){cancelAnimationFrame(raf);videos().forEach(v=>v.pause());setPlayState(false);}
 function metadataReady(video){return new Promise((resolve,reject)=>{if(video.readyState>=2){resolve();return;}const timer=setTimeout(()=>finish(new Error('Video loading timed out.')),25000);function finish(error){clearTimeout(timer);video.removeEventListener('loadeddata',loaded);video.removeEventListener('error',failed);error?reject(error):resolve();}const loaded=()=>finish(),failed=()=>finish(new Error('A comparison video could not be loaded.'));video.addEventListener('loadeddata',loaded,{once:true});video.addEventListener('error',failed,{once:true});video.src=video.dataset.src;video.preload='auto';video.load();});}
 async function loadMedia(){if(mediaLoaded)return;if(mediaPromise)return mediaPromise;status.textContent='Loading synchronized videos…';const g=generation;mediaPromise=Promise.all(videos().map(metadataReady)).then(()=>{if(g!==generation)throw new Error('Scene changed.');mediaLoaded=true;status.textContent=`${selectedCase.frames} recorded frames · ${selectedCase.fps} fps · synchronized RGB and four-layer predictions`;}).catch(error=>{if(g===generation)mediaPromise=null;throw error;});return mediaPromise;}
-async function seekFrame(frame,load=true){const g=generation;frame=Math.max(0,Math.min(selectedCase.frames-1,frame));pauseOnly();frameLabel(frame);if(load)await loadMedia();if(g!==generation)return;const time=frame/selectedCase.fps+.001;await Promise.all(videos().map(v=>new Promise(resolve=>{if(!mediaLoaded||Math.abs(v.currentTime-time)<.001){resolve();return;}const timer=setTimeout(done,2000);function done(){clearTimeout(timer);v.removeEventListener('seeked',done);resolve();}v.addEventListener('seeked',done,{once:true});v.currentTime=Math.min(time,v.duration-.001);})));if(g===generation&&Math.abs(master.currentTime-time)>.5/selectedCase.fps){frameLabel(Math.floor(master.currentTime*selectedCase.fps));throw new Error('That frame is not available yet.');}}
+let seekRequest=0;
+async function seekFrame(frame,load=true){const request=++seekRequest,g=generation;frame=Math.max(0,Math.min(selectedCase.frames-1,frame));pauseOnly();frameLabel(frame);if(load){try{await loadMedia();}catch(e){if(g===generation&&request===seekRequest)throw e;return;}}if(g!==generation||request!==seekRequest)return;const time=frame/selectedCase.fps+.001;await Promise.all(videos().map(v=>new Promise(resolve=>{if(!mediaLoaded||Math.abs(v.currentTime-time)<.001){resolve();return;}const timer=setTimeout(done,2000);function done(){clearTimeout(timer);v.removeEventListener('seeked',done);resolve();}v.addEventListener('seeked',done,{once:true});v.currentTime=Math.min(time,v.duration-.001);})));if(request===seekRequest&&g===generation&&Math.abs(master.currentTime-time)>.5/selectedCase.fps){frameLabel(Math.floor(master.currentTime*selectedCase.fps));throw new Error('That frame is not available yet.');}}
 function animate(){if(!isPlaying)return;const frame=Math.min(selectedCase.frames-1,Math.floor(master.currentTime*selectedCase.fps));frameLabel(frame);const time=master.currentTime;videos().slice(1).forEach(v=>{if(v.readyState>=2&&!v.seeking&&Math.abs(v.currentTime-time)>.04)v.currentTime=time;});if(master.ended||time>=(selectedCase.frames/selectedCase.fps)-.025){pauseOnly();seekFrame(0).catch(showError);return;}raf=requestAnimationFrame(animate);}
 function showError(error){pauseOnly();status.textContent=error.message+' Try playing again.';console.warn('Comparison media:',error.message);}
 async function play(){if(isPlaying){await seekFrame(Math.floor(master.currentTime*selectedCase.fps));return;}const g=generation;playButton.disabled=true;try{await loadMedia();if(g!==generation)return;const t=master.currentTime;videos().forEach(v=>{v.playbackRate=Number($('#speed').value);if(Math.abs(v.currentTime-t)>.015)v.currentTime=t;});await Promise.all(videos().map(v=>v.play()));if(g!==generation){pauseOnly();return;}setPlayState(true);raf=requestAnimationFrame(animate);}catch(e){if(g===generation)showError(e);}finally{playButton.disabled=false;}}
-function switchCase(id){pauseOnly();generation++;videos().forEach(v=>{v.removeAttribute('src');v.load();});selectedCase=cases.find(x=>x.id===id)||fallbackCases.find(x=>x.id===id);mediaLoaded=false;mediaPromise=null;const base=selectedCase.base||`assets/comparisons/${selectedCase.id}/`;$('.viewer').toggleAttribute('data-native-aspect',Boolean(selectedCase.display_aspect));$('.viewer').style.setProperty('--comparison-aspect',selectedCase.display_aspect||1.6);$('#case-title').textContent=selectedCase.title;$('#case-type').textContent=selectedCase.type;master.dataset.src=base+'rgb.mp4';master.poster=base+'rgb.jpg';slider.max=selectedCase.frames-1;frameLabel(0);for(const [method,grid] of [['sg',$('#sg-grid')],['ours',$('#ours-grid')]]){grid.replaceChildren();for(const k of ranks){const figure=document.createElement('figure');figure.className='layer-card';figure.dataset.rank=k;figure.style.setProperty('--layer',palette[k]);const caption=document.createElement('figcaption');const dot=document.createElement('span');dot.className='layer-dot';dot.setAttribute('aria-hidden','true');caption.append(dot,document.createTextNode('L'+k));const video=document.createElement('video');video.muted=true;video.playsInline=true;video.preload='none';video.poster=base+method+'_'+k+'.jpg';video.dataset.src=base+method+'_'+k+'.mp4';video.setAttribute('aria-label',`${method==='sg'?'SeeGroup':'TransLayers'} L${k} prediction`);figure.append(caption,video);grid.append(figure);}}applyLayer($('.layer-options .active').dataset.layer);$$('[data-case]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.case===id)));status.textContent='Press play to load synchronized videos.';$('#comparison-normalization').textContent=selectedCase.normalization==='all-layer-full-clip'?'45 frames at 16 fps. Each method uses one display range fitted across all frames and four layers; the range stays fixed throughout the clip. Colors show relative inverse depth.':'Recorded predictions at 16 fps. Each method uses full-clip L1 normalization; both methods and all layers share the final color range.';}
+let splitPercent = 50;
+const comparisonGrid = $('#comparison-grid');
+
+function setSplit(percent) {
+  splitPercent = percent;
+  comparisonGrid.style.setProperty('--split', percent + '%');
+  for (const input of comparisonGrid.querySelectorAll('.split-input')) {
+    input.value = percent;
+    input.setAttribute('aria-valuetext', percent + '% SeeGroup, ' + (100 - percent) + '% TransLayers');
+  }
+}
+comparisonGrid.addEventListener('input', event => {
+  if (event.target.matches('.split-input')) setSplit(Number(event.target.value));
+});
+
+function predictionVideo(base, method, rank) {
+  const video = document.createElement('video');
+  video.muted = true;
+  video.playsInline = true;
+  video.preload = 'none';
+  video.poster = base + method + '_' + rank + '.jpg';
+  video.dataset.src = base + method + '_' + rank + '.mp4';
+  video.setAttribute('aria-label', (method === 'sg' ? 'SeeGroup' : 'TransLayers') + ' L' + rank);
+  return video;
+}
+
+function layerComparison(base, rank) {
+  const card = document.createElement('figure');
+  card.className = 'layer-card';
+  card.dataset.rank = rank;
+  card.style.setProperty('--layer', palette[rank]);
+  card.innerHTML = `<figcaption><span class="layer-dot" aria-hidden="true"></span>L${rank}</figcaption>
+    <div class="split-view"><span class="split-line" aria-hidden="true"></span>
+    <span class="split-grip" aria-hidden="true">↔</span>
+    <input type="range" min="0" max="100" value="50" class="split-input"
+      aria-label="Compare SeeGroup and TransLayers at L${rank}"></div>`;
+  const left = predictionVideo(base, 'sg', rank);
+  left.className = 'split-left';
+  card.querySelector('.split-view').prepend(predictionVideo(base, 'ours', rank), left);
+  return card;
+}
+
+function switchCase(id) {
+  pauseOnly();
+  generation++;
+  videos().forEach(video => { video.removeAttribute('src'); video.load(); });
+  selectedCase = cases.find(item => item.id === id) || fallbackCases.find(item => item.id === id);
+  mediaLoaded = false;
+  mediaPromise = null;
+  const base = selectedCase.base || `assets/comparisons/${id}/`;
+  const viewer = $('.viewer');
+  viewer.toggleAttribute('data-native-aspect', Boolean(selectedCase.display_aspect));
+  viewer.toggleAttribute('data-portrait', selectedCase.display_aspect < 1);
+  viewer.style.setProperty('--comparison-aspect', selectedCase.display_aspect || 1.6);
+  comparisonGrid.style.setProperty('--frame-aspect', selectedCase.display_aspect || 1.6);
+  const poster = new Image();
+  const sceneGeneration = generation;
+  poster.onload = () => {
+    if (sceneGeneration === generation) comparisonGrid.style.setProperty('--frame-aspect', poster.naturalWidth / poster.naturalHeight);
+  };
+  poster.src = base + 'sg_1.jpg';
+  $('#case-title').textContent = selectedCase.title;
+  $('#case-type').textContent = selectedCase.type;
+  master.dataset.src = base + 'rgb.mp4';
+  master.poster = base + 'rgb.jpg';
+  slider.max = selectedCase.frames - 1;
+  frameLabel(0);
+  comparisonGrid.replaceChildren(...ranks.map(rank => layerComparison(base, rank)));
+  setSplit(splitPercent);
+  applyLayer($('.layer-options .active').dataset.layer);
+  $$('[data-case]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.case === id)));
+  status.textContent = '';
+  $('#comparison-normalization').textContent = selectedCase.normalization === 'all-layer-full-clip'
+    ? '45 frames at 16 fps. Each method uses one display range fitted across all frames and four layers; the range stays fixed throughout the clip. Colors show relative inverse depth.'
+    : 'Recorded predictions at 16 fps. Each method uses full-clip L1 normalization; both methods and all layers share the final color range.';
+}
 function applyLayer(value){$$('[data-layer]').forEach(b=>{b.classList.toggle('active',b.dataset.layer===value);b.setAttribute('aria-pressed',String(b.dataset.layer===value));});$$('.layer-card').forEach(f=>f.hidden=value!=='all'&&f.dataset.rank!==value);$$('.layer-grid').forEach(g=>g.classList.toggle('single',value!=='all'));}
 $$('[data-case]').forEach(b=>b.addEventListener('click',()=>switchCase(b.dataset.case)));$$('[data-layer]').forEach(b=>b.addEventListener('click',()=>applyLayer(b.dataset.layer)));
 playButton.addEventListener('click',play);$('#previous').addEventListener('click',()=>seekFrame(Number(slider.value)-1).catch(showError));$('#next').addEventListener('click',()=>seekFrame(Number(slider.value)+1).catch(showError));slider.addEventListener('input',()=>seekFrame(Number(slider.value)).catch(showError));$('#reset').addEventListener('click',()=>seekFrame(0).catch(showError));$('#speed').addEventListener('change',()=>videos().forEach(v=>v.playbackRate=Number($('#speed').value)));master.addEventListener('ended',()=>seekFrame(0).catch(showError));
@@ -75,3 +151,13 @@ let heroBandsVisible=true;
 function updateHeroBands(){const run=heroBandsVisible&&!document.hidden&&!bandReducedMotion.matches;heroBands.classList.toggle('paused',!run);heroBandVideos.forEach(v=>{if(run)v.play().catch(()=>{});else v.pause();});}
 new IntersectionObserver(entries=>{heroBandsVisible=entries[0].isIntersecting;updateHeroBands();},{threshold:.03}).observe(document.querySelector('#overview'));
 document.addEventListener('visibilitychange',updateHeroBands);bandReducedMotion.addEventListener('change',updateHeroBands);updateHeroBands();
+
+// Keep the embedded overview within the pixel dimensions of its source.
+const film = $('#project-film');
+function sizeOverview() {
+  const pixels = film.videoWidth || Number(film.getAttribute('width'));
+  film.style.setProperty('--native-width', (pixels / window.devicePixelRatio) + 'px');
+}
+film.addEventListener('loadedmetadata', sizeOverview);
+window.addEventListener('resize', sizeOverview);
+sizeOverview();
