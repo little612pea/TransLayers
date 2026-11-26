@@ -161,3 +161,56 @@ function sizeOverview() {
 film.addEventListener('loadedmetadata', sizeOverview);
 window.addEventListener('resize', sizeOverview);
 sizeOverview();
+
+// Keep the four predicted surfaces on the RGB recording's timebase.
+const doorPreview = document.querySelector('.door-preview');
+const doorClips = Array.from(doorPreview.querySelectorAll('video'));
+const doorRGB = doorClips[0];
+const doorToggle = doorPreview.querySelector('button');
+let doorEnabled = !bandReducedMotion.matches;
+let doorVisible = false;
+let doorRun = 0;
+let doorTick;
+
+function syncDoorLayers() {
+  for (const layer of doorClips.slice(1)) {
+    if (layer.readyState >= 2 && !layer.seeking && Math.abs(layer.currentTime - doorRGB.currentTime) > 1 / 16) {
+      layer.currentTime = doorRGB.currentTime;
+    }
+  }
+}
+
+async function updateDoorPlayback() {
+  const run = ++doorRun;
+  clearInterval(doorTick);
+  doorToggle.textContent = doorEnabled ? 'Pause' : 'Play';
+  doorToggle.setAttribute('aria-label', doorToggle.textContent + ' revolving doors');
+  if (!doorEnabled || !doorVisible || document.hidden) {
+    doorClips.forEach(clip => clip.pause());
+    return;
+  }
+  try {
+    await Promise.all(doorClips.map(clip => clip.play()));
+    if (run !== doorRun) return;
+    syncDoorLayers();
+    doorTick = setInterval(syncDoorLayers, 100);
+  } catch {
+    if (run !== doorRun) return;
+    doorEnabled = false;
+    updateDoorPlayback();
+  }
+}
+
+doorToggle.addEventListener('click', () => {
+  doorEnabled = !doorEnabled;
+  updateDoorPlayback();
+});
+new IntersectionObserver(([entry]) => {
+  doorVisible = entry.isIntersecting;
+  updateDoorPlayback();
+}).observe(doorPreview);
+document.addEventListener('visibilitychange', updateDoorPlayback);
+bandReducedMotion.addEventListener('change', () => {
+  doorEnabled = !bandReducedMotion.matches;
+  updateDoorPlayback();
+});
