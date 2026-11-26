@@ -346,3 +346,28 @@ figure > figcaption.paper-caption {
   .native-category-block { grid-template-columns: 1fr; }
   .native-category-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+.dataset-videos .scene-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.scene-replay, .playback .comparison-toggle {
+  white-space: nowrap;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: white;
+  color: #235f94;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+@media (max-width: 620px) {
+  .playback { grid-template-areas: "play toggle count speed" "prev seek seek next"; }
+  .comparison-toggle { grid-area: toggle; justify-self: start; }
+}
+@media (max-width: 375px) {
+  .playback { column-gap: 4px; }
+  .playback .play { min-width: 0; padding-inline: 8px; }
+  .playback .comparison-toggle { padding-inline: 6px; }
+}
