@@ -371,3 +371,27 @@ figure > figcaption.paper-caption {
   .playback .play { min-width: 0; padding-inline: 8px; }
   .playback .comparison-toggle { padding-inline: 6px; }
 }
+
+.hero-resources .project-badge {
+  display: inline-flex;
+  align-items: stretch;
+  overflow: hidden;
+  border-radius: 4px;
+  color: white;
+  font: 600 14px / 1.4 system-ui, sans-serif;
+  text-shadow: 0 1px 1px #0007;
+}
+.project-badge span, .project-badge strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  background: linear-gradient(#626262, #444);
+}
+.project-badge img { width: 17px; height: 17px; }
+.project-badge strong { background: var(--badge-color); font-weight: inherit; }
+.badge-code { --badge-color: #418414; }
+.badge-data { --badge-color: #956900; }
+.badge-cite { --badge-color: #2177a6; }
+.hero-resources .project-badge:hover { color: white; filter: brightness(1.12); }
+.hero-resources .project-badge:focus-visible { color: white; outline: 2px solid white; outline-offset: 3px; }
