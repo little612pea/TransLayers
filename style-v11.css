@@ -117,5 +117,3 @@
 
 
 #project-film{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#faf7f0;border-radius:10px}
-.film-downloads{margin-top:16px;display:flex;flex-wrap:wrap;gap:12px 26px}
-.film-downloads a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
