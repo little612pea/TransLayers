@@ -24,6 +24,14 @@
     return list;
   }
 
+  function metricDirection(higher = false) {
+    const note = element('span', 'bench-direction');
+    const arrow = element('span', 'bench-direction-arrow', higher ? '↑' : '↓');
+    arrow.setAttribute('aria-hidden', 'true');
+    note.append(arrow, higher ? 'Higher is better' : 'Lower is better');
+    return note;
+  }
+
   function newGroup(title) {
     const section = element('section', 'bench-group');
     const grid = element('div', 'bench-panels');
@@ -32,15 +40,17 @@
     return grid;
   }
 
-  function panel(grid, title, scope, series) {
+  function panel(grid, title, scope, series, sharedDirection = false) {
     const card = element('section', 'bench-panel');
-    card.append(element('h4', '', title), element('p', 'bench-scope', scope), legend(series));
+    const context = element('p', 'bench-scope', scope);
+    if (sharedDirection) context.append(' ', metricDirection());
+    card.append(element('h4', '', title), context, legend(series));
     grid.append(card);
     return card;
   }
 
   function horizontalPanel(grid, title, scope, series, rows) {
-    const card = panel(grid, title, scope, series);
+    const card = panel(grid, title, scope, series, true);
     for (const [name, description, baseline, prediction, reduction] of rows) {
       const row = element('div', 'bench-row');
       const header = element('div', 'bench-row-header');
@@ -60,23 +70,26 @@
   }
 
   const depth = newGroup('Depth accuracy');
-  horizontalPanel(depth, 'Transparent scenes', 'Mean REL (%) across L1, L3, L5 and L7 ↓', [sg, ours], [
+  horizontalPanel(depth, 'Transparent scenes', 'Mean REL (%) across L1, L3, L5 and L7', [sg, ours], [
     ['TransLayers-Vid Short', 'Short video sequences', 25.52, 10.58, 58.6],
     ['TransLayers-Vid Long', 'Long video sequences', 35.59, 18.25, 48.7],
     ['LayeredDepth-Syn', 'Single images', 11.18, 10.61, 5.1]
   ]);
-  horizontalPanel(depth, 'First-surface results on general scenes', 'First-surface REL (%) over all valid pixels ↓', [da3, ours], [
+  horizontalPanel(depth, 'First-surface results on general scenes', 'First-surface REL (%) over all valid pixels', [da3, ours], [
     ['TransPhy3D', 'Synthetic scenes featuring transparent objects', 28.16, 11.04, 60.8],
     ['TartanAir', 'Simulated environments', 14.12, 6.42, 54.5],
     ['Bonn', 'Real indoor scenes', 4.73, 2.96, 37.4]
   ]);
 
   function verticalPanel(grid, title, scope, series, metrics, layout) {
-    const card = panel(grid, title, scope, series);
+    const sharedDirection = layout === 'bias-metrics';
+    const card = panel(grid, title, scope, series, sharedDirection);
     const charts = element('div', 'bench-multiples ' + layout);
     for (const [label, low, high, values] of metrics) {
       const figure = element('figure', 'bench-metric');
-      figure.append(element('figcaption', '', label));
+      const caption = element('figcaption', '', label.replace(/ [↓↑]$/, ''));
+      if (!sharedDirection) caption.append(' ', metricDirection(label.endsWith('↑')));
+      figure.append(caption);
       if (low > 0) figure.append(element('small', 'bench-zoom', 'Axis ' + low + '–' + high + '%'));
       const plot = element('div', 'bench-plot');
       const axis = element('div', 'bench-axis');
@@ -114,7 +127,7 @@
     ['DTCE (m) ↓', 0, 0.15, ['0.1202', '0.0781']],
     ['TGSE (m²) ↓', 0, 0.25, ['0.2127', '0.1712']]
   ], 'two-metrics');
-  verticalPanel(additional, 'Median absolute frame bias', 'One trajectory · Bias (%) ↓', ['9-frame', '45-frame'], [
+  verticalPanel(additional, 'Median absolute frame bias', 'One trajectory · Bias (%)', ['9-frame', '45-frame'], [
     ['L1', 0, 30, ['25.39', '4.97']], ['L3', 0, 30, ['18.94', '5.25']],
     ['L5', 0, 30, ['17.12', '4.13']], ['L7', 0, 30, ['19.61', '5.09']]
   ], 'bias-metrics');

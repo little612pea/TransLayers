@@ -5,7 +5,7 @@
 <meta name="description" content="TransLayers recovers ray-ordered multilayer depth from transparent-scene video. Explore synchronized comparisons with SeeGroup, our method, and the TransLayers-Vid dataset.">
 <meta name="theme-color" content="#f8faf9"><meta property="og:title" content="TransLayers — Video Layered Depth Recovery"><meta property="og:description" content="See transparent interfaces and the geometry behind them. Explore layered video predictions and direct comparisons with SeeGroup.">
 <title>TransLayers | Video Layered Depth Recovery</title>
-<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style-v11.css?viewer=resource-buttons"><script src="app-v9.js?viewer=autoloop" defer></script>
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style-v11.css?viewer=layer-guide"><script src="app-v9.js?viewer=autoloop" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -23,6 +23,7 @@
 
 <section class="door-preview" aria-labelledby="door-heading">
 <div class="door-heading"><h2 id="door-heading">Revolving doors</h2><button type="button" class="door-toggle" aria-label="Play revolving doors">Play</button></div>
+<p class="door-layer-guide"><strong>L1, L3, L5 and L7</strong> show the depths of the 1st, 3rd, 5th and 7th surface intersections along each pixel’s viewing ray, counted from near to far.</p>
 <div class="door-frames">
 <figure><video muted loop playsinline preload="none" width="480" height="360" poster="assets/comparisons/v01/rgb.jpg" src="assets/comparisons/v01/rgb.mp4" aria-label="Revolving doors, Input RGB"></video><figcaption>Input RGB</figcaption></figure>
 <figure><video muted loop playsinline preload="none" width="480" height="360" poster="assets/comparisons/v01/ours_1.jpg" src="assets/comparisons/v01/ours_1.mp4" aria-label="Revolving doors, L1"></video><figcaption>L1</figcaption></figure>
@@ -74,7 +75,7 @@
 <div class="result-summary" id="result-summary" aria-label="Error reductions in transparent scenes compared with SeeGroup"></div>
 <p class="result-scope">Four-layer averages over 50 transparent-scene test videos, with 385 frames per video.</p>
 <div id="benchmark-charts" class="benchmark-charts"></div>
-<script src="benchmark-charts.js" defer></script>
+<script src="benchmark-charts.js?v=metric-directions" defer></script>
 </section>
 
 </main>
