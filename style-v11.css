@@ -205,7 +205,7 @@
 }
 .door-toggle:focus-visible { outline: 2px solid white; outline-offset: 2px; }
 .door-layer-guide {
-  width: fit-content; max-width: 100%; margin: 0 0 10px; padding: 5px 9px;
+  width: 100%; margin: 0 0 10px; padding: 5px 9px;
   border-radius: 5px; background: #11202ee6; color: #edf5fa;
   font-size: 13px; line-height: 1.5;
 }
@@ -252,11 +252,16 @@
 .three-metrics { grid-template-columns: repeat(3,minmax(0,1fr)); }
 .two-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .bias-metrics { grid-template-columns: repeat(4,minmax(0,1fr)); }
-.bench-metric { margin: 0; position: relative; min-width: 0; }
-.bench-metric figcaption { font-size: 14px; font-weight: 650; color: #172e40; }
-.bench-metric .bench-direction { display: flex; width: fit-content; margin-top: 4px; }
-.bench-zoom { position: absolute; top: 44px; font-size: 10px; color: #516173; }
+.bench-metric { margin: 0; min-width: 0; }
+.bench-metric figcaption {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  font-size: 14px; line-height: 20px; font-weight: 650; color: #172e40;
+}
+.bench-metric .bench-direction { line-height: 16px; }
+.three-metrics figcaption { min-height: 62px; }
+.bench-zoom { font-size: 10px; line-height: 14px; font-weight: 400; color: #516173; }
 .bench-plot { display: flex; gap: 4px; height: 90px; margin: 30px 0 6px; }
+.three-metrics .bench-plot { margin-top: 16px; }
 .bench-axis { display: flex; flex-direction: column; justify-content: space-between; color: #526375; font-size: 10px; line-height: 1; }
 .bench-bars { flex: 1; min-width: 0; display: flex; align-items: flex-end; justify-content: space-around; border-block: 1px solid #c9d3da; }
 .bench-column { width: 22%; max-width: 38px; position: relative; border-radius: 2px 2px 0 0; }
@@ -266,8 +271,8 @@
 @media (max-width: 540px) {
   .bias-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .three-metrics { grid-template-columns: 1fr; gap: 14px; }
-  .three-metrics .bench-plot { height: 76px; margin-top: 16px; }
-  .three-metrics .bench-zoom { top: 24px; right: 0; }
+  .three-metrics figcaption { min-height: 0; }
+  .three-metrics .bench-plot { height: 76px; }
   .bench-panel { padding: 15px; }
 }
 

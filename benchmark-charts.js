@@ -87,10 +87,11 @@
     const charts = element('div', 'bench-multiples ' + layout);
     for (const [label, low, high, values] of metrics) {
       const figure = element('figure', 'bench-metric');
-      const caption = element('figcaption', '', label.replace(/ [↓↑]$/, ''));
-      if (!sharedDirection) caption.append(' ', metricDirection(label.endsWith('↑')));
+      const caption = element('figcaption');
+      caption.append(element('span', 'bench-metric-title', label.replace(/ [↓↑]$/, '')));
+      if (!sharedDirection) caption.append(metricDirection(label.endsWith('↑')));
+      if (low > 0) caption.append(element('small', 'bench-zoom', 'Axis ' + low + '–' + high + '%'));
       figure.append(caption);
-      if (low > 0) figure.append(element('small', 'bench-zoom', 'Axis ' + low + '–' + high + '%'));
       const plot = element('div', 'bench-plot');
       const axis = element('div', 'bench-axis');
       axis.setAttribute('aria-hidden', 'true');
