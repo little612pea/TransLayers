@@ -22,10 +22,10 @@ Official repository for **TransLayers**. Given a monocular RGB video, TransLayer
 
 ## Release Roadmap
 
-- [x] [Hugging Face Demo](https://huggingface.co/spaces/little612pea/TransLayers)
-- [ ] [Dataset Preview](https://huggingface.co/datasets/little612pea/Translayers-vid-Preview)
-- [ ] Inference Code
-- [ ] Full Dataset
+- [x] [Interactive TransLayers Demo on Hugging Face](https://huggingface.co/spaces/little612pea/TransLayers)
+- [x] [TransLayers-Vid Dataset Preview on Hugging Face](https://huggingface.co/datasets/little612pea/Translayers-vid-Preview)
+- [ ] Complete TransLayers Inference Code
+- [ ] Full TransLayers-Vid Dataset (600 Scenes)
 
 ## Overview
 
