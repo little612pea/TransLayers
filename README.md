@@ -20,12 +20,12 @@ Official repository for **TransLayers**. Given a monocular RGB video, TransLayer
 
 [Video overview](https://little612pea.github.io/TransLayers/#film) · [Interactive comparisons](https://little612pea.github.io/TransLayers/#comparisons)
 
-## Release checklist
+## Release Roadmap
 
-- [x] Publish the interactive [Hugging Face demo](https://huggingface.co/spaces/little612pea/TransLayers).
-- [ ] Make the [TransLayers-Vid dataset preview](https://huggingface.co/datasets/little612pea/Translayers-vid-Preview) publicly accessible. The preview is already uploaded.
-- [ ] Release the full inference code with setup instructions.
-- [ ] Evaluate releasing the complete TransLayers-Vid dataset.
+- [x] [Hugging Face Demo](https://huggingface.co/spaces/little612pea/TransLayers)
+- [ ] [Dataset Preview](https://huggingface.co/datasets/little612pea/Translayers-vid-Preview)
+- [ ] Inference Code
+- [ ] Full Dataset
 
 ## Overview
 
