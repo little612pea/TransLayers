@@ -20,6 +20,13 @@ Official repository for **TransLayers**. Given a monocular RGB video, TransLayer
 
 [Video overview](https://little612pea.github.io/TransLayers/#film) · [Interactive comparisons](https://little612pea.github.io/TransLayers/#comparisons)
 
+## Release checklist
+
+- [x] Publish the interactive [Hugging Face demo](https://huggingface.co/spaces/little612pea/TransLayers).
+- [ ] Make the [TransLayers-Vid dataset preview](https://huggingface.co/datasets/little612pea/Translayers-vid-Preview) publicly accessible. The preview is already uploaded.
+- [ ] Release the full inference code with setup instructions.
+- [ ] Evaluate releasing the complete TransLayers-Vid dataset.
+
 ## Overview
 
 As the camera moves around a glass display case, the same point on its rear pane may be visible through the front pane alone or through both the pane and a goblet. Its 3D position stays fixed, but its layer index changes.
