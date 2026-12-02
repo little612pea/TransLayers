@@ -7,12 +7,11 @@
   <sup>1</sup> College of Artificial Intelligence, Zhejiang University &nbsp;·&nbsp; <sup>2</sup> Zhongguancun Academy
 </p>
 <p align="center">
-  <a href="https://arxiv.org/pdf/2612.01792"><img src="https://img.shields.io/badge/arXiv-2612.01792-b31b1b?style=flat" alt="Paper (arXiv)"></a>
-  <a href="https://little612pea.github.io/TransLayers/"><img src="https://img.shields.io/badge/Project-Page-477a36?style=flat" alt="Project page"></a>
-  <a href="https://github.com/little612pea/TransLayers"><img src="https://img.shields.io/badge/GitHub-Code-418414?style=flat&amp;logo=github" alt="GitHub code"></a>
-  <a href="https://huggingface.co/spaces/little612pea/TransLayers"><img src="https://img.shields.io/badge/%E2%96%B6%20Spaces-Demo-266c79?style=flat" alt="Run the TransLayers demo"></a>
-  <a href="https://huggingface.co/datasets/little612pea/Translayers-vid-Preview"><img src="https://img.shields.io/badge/Hugging%20Face-Dataset-956900?style=flat&amp;logo=huggingface" alt="Hugging Face dataset"></a>
-  <a href="#citation"><img src="https://img.shields.io/badge/Cite-BibTeX-2177a6?style=flat" alt="Cite with BibTeX"></a>
+  <a href="https://little612pea.github.io/TransLayers/"><img src="https://img.shields.io/badge/Project%20page-475569?style=flat" alt="Project page"></a>
+  <a href="https://arxiv.org/pdf/2612.01792"><img src="https://img.shields.io/badge/Paper-176963?style=flat" alt="Paper"></a>
+  <a href="https://huggingface.co/spaces/little612pea/TransLayers"><img src="https://img.shields.io/badge/Demo-475569?style=flat" alt="Demo"></a>
+  <a href="https://huggingface.co/datasets/little612pea/Translayers-vid-Preview"><img src="https://img.shields.io/badge/Dataset-475569?style=flat" alt="Dataset"></a>
+  <a href="#citation"><img src="https://img.shields.io/badge/BibTeX-475569?style=flat" alt="BibTeX"></a>
 </p>
 
 Official repository for **TransLayers**. Given a monocular RGB video, TransLayers predicts which surfaces each viewing ray meets and how far away they are, from the front of the glass to the scene beyond it.
@@ -32,13 +31,13 @@ As the camera moves around a glass display case, the same point on its rear pane
 ## Citation
 
 ```bibtex
-@misc{hu2026translayers,
-  title  = {{TransLayers}: Video Layered Depth Recovery in Transparent Scenes},
-  author = {Hu, Jiyuan and Li, Mingwei and Yang, Zongxin and Yang, Yi},
-  year   = {2026},
-  eprint = {2612.01792},
+@misc{hu2026translayersvideolayereddepth,
+  title         = {{TransLayers}: Video Layered Depth Recovery in Transparent Scenes},
+  author        = {Jiyuan Hu and Mingwei Li and Zongxin Yang and Yi Yang},
+  year          = {2026},
+  eprint        = {2612.01792},
   archivePrefix = {arXiv},
-  primaryClass = {cs.CV},
-  url = {https://arxiv.org/abs/2612.01792}
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.01792}
 }
 ```
