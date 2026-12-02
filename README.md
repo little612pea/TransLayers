@@ -20,6 +20,12 @@ Official repository for **TransLayers**. Given a monocular RGB video, TransLayer
 
 [Video overview](https://little612pea.github.io/TransLayers/#film) · [Interactive comparisons](https://little612pea.github.io/TransLayers/#comparisons)
 
+## News
+
+- **[2026/12/02]** The TransLayers paper is available on [arXiv](https://arxiv.org/abs/2612.01792).
+- **[2026/12/02]** The interactive [TransLayers demo](https://huggingface.co/spaces/little612pea/TransLayers) is live on Hugging Face.
+- **[2026/12/02]** Uploaded the [TransLayers-Vid dataset preview](https://huggingface.co/datasets/little612pea/Translayers-vid-Preview) to Hugging Face.
+
 ## Release Roadmap
 
 - [x] [Interactive TransLayers Demo on Hugging Face](https://huggingface.co/spaces/little612pea/TransLayers)
