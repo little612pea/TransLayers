@@ -7,11 +7,11 @@
   <sup>1</sup> College of Artificial Intelligence, Zhejiang University &nbsp;·&nbsp; <sup>2</sup> Zhongguancun Academy
 </p>
 <p align="center">
-  <a href="https://little612pea.github.io/TransLayers/"><img src="https://img.shields.io/badge/Project%20page-475569?style=flat" alt="Project page"></a>
-  <a href="https://arxiv.org/pdf/2612.01792"><img src="https://img.shields.io/badge/Paper-176963?style=flat" alt="Paper"></a>
-  <a href="https://huggingface.co/spaces/little612pea/TransLayers"><img src="https://img.shields.io/badge/Demo-475569?style=flat" alt="Demo"></a>
-  <a href="https://huggingface.co/datasets/little612pea/Translayers-vid-Preview"><img src="https://img.shields.io/badge/Dataset-475569?style=flat" alt="Dataset"></a>
-  <a href="#citation"><img src="https://img.shields.io/badge/BibTeX-475569?style=flat" alt="BibTeX"></a>
+  <a href="https://little612pea.github.io/TransLayers/"><img src="https://img.shields.io/badge/Project-Page-168447?style=flat&amp;labelColor=374151" alt="Project page"></a>
+  <a href="https://arxiv.org/pdf/2612.01792"><img src="https://img.shields.io/badge/arXiv-Paper-B42332?style=flat&amp;labelColor=374151&amp;logo=arxiv&amp;logoColor=white" alt="Paper on arXiv"></a>
+  <a href="https://huggingface.co/spaces/little612pea/TransLayers"><img src="https://img.shields.io/badge/%E2%96%B6%20Spaces-Demo-2563C5?style=flat&amp;labelColor=374151" alt="Hugging Face Spaces demo"></a>
+  <a href="https://huggingface.co/datasets/little612pea/Translayers-vid-Preview"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Dataset-9B6207?style=flat&amp;labelColor=374151" alt="Hugging Face dataset"></a>
+  <a href="#citation"><img src="https://img.shields.io/badge/Cite-BibTeX-7543B7?style=flat&amp;labelColor=374151" alt="BibTeX citation"></a>
 </p>
 
 Official repository for **TransLayers**. Given a monocular RGB video, TransLayers predicts which surfaces each viewing ray meets and how far away they are, from the front of the glass to the scene beyond it.
